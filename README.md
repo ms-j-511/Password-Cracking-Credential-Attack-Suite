@@ -79,4 +79,4 @@ Unauthorized use is illegal and unethical.
 
 ## Author
 Password Cracking & Credential Attack Suite v1.0
-Educational Project - Kali Linux
+By - MS on kali
