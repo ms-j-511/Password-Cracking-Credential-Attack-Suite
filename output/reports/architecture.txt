@@ -1,0 +1,122 @@
+╔══════════════════════════════════════════════════════════════════╗
+║         PASSWORD CRACKING & CREDENTIAL ATTACK SUITE             ║
+║                    Architecture Diagram                          ║
+╚══════════════════════════════════════════════════════════════════╝
+
+                         ┌─────────────┐
+                         │   main.py   │
+                         │  (CLI Menu) │
+                         └──────┬──────┘
+                                │
+        ┌───────────────────────┼───────────────────────┐
+        │                       │                       │
+        ▼                       ▼                       ▼
+┌──────────────┐      ┌──────────────────┐    ┌──────────────────┐
+│  dictionary/ │      │  hash_extractor/ │    │   brute_force/   │
+│  generator.py│      │linux_extractor.py│    │   engine.py      │
+│              │      │windows_extractor │    │   rule_engine.py │
+│ • Mutation   │      │                  │    │                  │
+│ • Pattern    │      │ • /etc/shadow    │    │ • Dictionary     │
+│ • Targeted   │      │ • Windows SAM    │    │ • 70 Rules       │
+│ • 70 Rules   │      │ • NTLM hashes    │    │ • Time Estimate  │
+└──────┬───────┘      └────────┬─────────┘    └────────┬─────────┘
+       │                       │                       │
+       ▼                       ▼                       ▼
+┌──────────────────────────────────────────────────────────────────┐
+│                         output/                                  │
+│  ┌─────────────┐    ┌─────────────┐    ┌─────────────────────┐  │
+│  │  wordlists/ │    │   hashes/   │    │      reports/       │  │
+│  │             │    │             │    │                     │  │
+│  │ mutated.txt │    │linux_hashes │    │  audit_report.pdf   │  │
+│  │ pattern.txt │    │windows_ntlm │    │  architecture.txt   │  │
+│  │ targeted.txt│    │shadow_jtr   │    │                     │  │
+│  └─────────────┘    └─────────────┘    └─────────────────────┘  │
+└──────────────────────────────────────────────────────────────────┘
+       │                       │                       │
+       └───────────────────────┼───────────────────────┘
+                               │
+                               ▼
+                ┌──────────────────────────┐
+                │      analyzer/           │
+                │   strength_checker.py    │
+                │                          │
+                │ • Entropy Calculation    │
+                │ • Pattern Detection      │
+                │ • Complexity Check       │
+                │ • Score 0-100            │
+                └──────────────┬───────────┘
+                               │
+                               ▼
+                ┌──────────────────────────┐
+                │      reporter/           │
+                │    audit_report.py       │
+                │                          │
+                │ • PDF Generation         │
+                │ • Color Coded Tables     │
+                │ • Mitigation Steps       │
+                │ • Executive Summary      │
+                └──────────────────────────┘
+                               │
+                               ▼
+                ┌──────────────────────────┐
+                │       utils/             │
+                │      helpers.py          │
+                │                          │
+                │ • banner()               │
+                │ • log()                  │
+                │ • save_to_file()         │
+                │ • hash_password()        │
+                │ • hash_with_salt()       │
+                └──────────────────────────┘
+
+════════════════════════════════════════════════════════════════════
+                        DATA FLOW
+════════════════════════════════════════════════════════════════════
+
+User Input (password)
+       │
+       ├──► Hash Generation (MD5, SHA256, SHA512, NTLM)
+       │
+       ├──► Rule Based Attack
+       │         │
+       │         ├── Stage 1: mutated.txt + 70 rules
+       │         └── Stage 2: rockyou.txt + 70 rules
+       │
+       ├──► Time Estimation
+       │         └── charset^length / attempts_per_second
+       │
+       ├──► Strength Analysis
+       │         ├── Entropy calculation
+       │         ├── Pattern detection
+       │         ├── Complexity check
+       │         └── Score 0-100
+       │
+       └──► PDF Audit Report
+                 ├── Executive Summary
+                 ├── Strength Table (color coded)
+                 ├── Brute Force Results
+                 ├── Mitigation Steps
+                 └── Hash Type Reference
+
+════════════════════════════════════════════════════════════════════
+                     HASH TYPES SUPPORTED
+════════════════════════════════════════════════════════════════════
+
+$1$  → MD5          (weak, legacy)
+$5$  → SHA-256      (moderate)
+$6$  → SHA-512      (strong)
+$y$  → yescrypt     (current Kali default)
+NTLM → Windows hash (vulnerable)
+
+════════════════════════════════════════════════════════════════════
+                      ATTACK STRATEGIES
+════════════════════════════════════════════════════════════════════
+
+1. Dictionary Attack    → Plain wordlist comparison
+2. Mutated Attack       → wordlist + common mutations
+3. Rule Based Attack    → wordlist + 70 intelligent rules
+4. Time Estimation      → theoretical brute force time
+
+════════════════════════════════════════════════════════════════════
+                   For Educational Use Only
+════════════════════════════════════════════════════════════════════
