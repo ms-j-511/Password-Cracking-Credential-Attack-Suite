@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Cracking & Credential Attack Suite</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 50px auto; padding: 20px; background: #1a1a2e; color: #eee; }
+        h1 { color: #00ff88; }
+        h2 { color: #00aaff; }
+        .badge { background: #ff4444; padding: 5px 10px; border-radius: 5px; font-size: 12px; }
+        ul { line-height: 2; }
+        .module { background: #16213e; padding: 15px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #00ff88; }
+    </style>
+</head>
+<body>
+    <h1>🔐 Password Cracking & Credential Attack Suite</h1>
+    <span class="badge">⚠️ Educational Use Only</span>
+    <p>A comprehensive password security audit suite built in Python on Kali Linux.</p>
+
+    <h2>📋 Project Overview</h2>
+    <p>Demonstrates real-world password attack techniques used by penetration testers
+    in authorized environments.</p>
+
+    <h2>🛠️ Modules</h2>
+    <div class="module">
+        <b>1. Dictionary Generator</b>
+        <p>Generates wordlists using mutation, pattern, and targeted strategies.</p>
+    </div>
+    <div class="module">
+        <b>2. Hash Extractor</b>
+        <p>Extracts password hashes from Linux /etc/shadow and Windows SAM.</p>
+    </div>
+    <div class="module">
+        <b>3. Brute Force Engine</b>
+        <p>Dictionary attack engine with time estimation calculator.</p>
+    </div>
+    <div class="module">
+        <b>4. Rule Based Attack Engine</b>
+        <p>Applies 70 intelligent rules to crack passwords like Password2024!</p>
+    </div>
+    <div class="module">
+        <b>5. Password Strength Analyzer</b>
+        <p>Scores passwords 0-100 based on entropy, complexity and patterns.</p>
+    </div>
+    <div class="module">
+        <b>6. Audit Report Generator</b>
+        <p>Generates professional color-coded PDF security audit reports.</p>
+    </div>
+
+    <h2>⚙️ Technologies Used</h2>
+    <ul>
+        <li>Python 3.13</li>
+        <li>Kali Linux (VirtualBox)</li>
+        <li>hashlib, fpdf2, passlib, colorama</li>
+        <li>John the Ripper, Hashcat</li>
+        <li>rockyou.txt (14 million passwords)</li>
+    </ul>
+
+    <h2>🚀 How to Run</h2>
+    <pre style="background:#0f0f0f; padding:15px; border-radius:8px; color:#00ff88;">
+source ~/password_suite/venv/bin/activate
+cd ~/password_suite
+sudo /home/kali/password_suite/venv/bin/python3 main.py
+    </pre>
+
+    <h2>⚠️ Legal Disclaimer</h2>
+    <p>This tool is strictly for educational purposes and authorized security
+    testing only. Never use against systems you don't own.</p>
+
+    <footer style="margin-top:50px; color:#666; text-align:center;">
+        Password Cracking & Credential Attack Suite v1.0 | Educational Project | Kali Linux
+    </footer>
+</body>
+</html>
